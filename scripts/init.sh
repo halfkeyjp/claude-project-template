@@ -50,6 +50,13 @@ if [ -n "$CUSTOM_AGENTS" ]; then
   echo "  Updated agent names in CLAUDE.md"
 fi
 
+# Remove README template instructions section (and the --- separator after it)
+sed -i '' '/<!-- TEMPLATE INSTRUCTIONS/,/<!-- END TEMPLATE INSTRUCTIONS -->/d' "$PROJECT_ROOT/README.md"
+sed -i '' '1{ /^$/d; }' "$PROJECT_ROOT/README.md"
+sed -i '' '1{ /^---$/d; }' "$PROJECT_ROOT/README.md"
+sed -i '' '1{ /^$/d; }' "$PROJECT_ROOT/README.md"
+echo "  Removed: README template instructions section"
+
 # Self-delete
 rm -f "$PROJECT_ROOT/scripts/init.sh"
 echo "  Removed: scripts/init.sh"
