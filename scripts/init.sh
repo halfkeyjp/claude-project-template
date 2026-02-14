@@ -45,7 +45,7 @@ done
 if [ -n "$CUSTOM_AGENTS" ]; then
   DEFAULT_AGENTS="rapi, anis, alice, marian, snow-white, blanc, elegg, trony"
   # Format: comma-separated with spaces
-  FORMATTED_AGENTS=$(echo "$CUSTOM_AGENTS" | tr ',' '\n' | sed 's/^ *//' | paste -sd', ' -)
+  FORMATTED_AGENTS=$(echo "$CUSTOM_AGENTS" | tr ',' '\n' | sed 's/^ *//' | awk '{printf "%s%s", sep, $0; sep=", "}')
   sed -i '' "s/$DEFAULT_AGENTS/$FORMATTED_AGENTS/g" CLAUDE.md
   echo "  Updated agent names in CLAUDE.md"
 fi
