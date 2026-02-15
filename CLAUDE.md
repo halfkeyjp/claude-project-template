@@ -105,8 +105,8 @@ cd .worktrees/<name>
 
 **2. Scan for stale worktrees** (before claiming):
 
-- Branch already merged to main → auto-remove worktree + branch
-- No commits ahead of main AND no uncommitted changes → auto-remove
+- Branch already merged to main → rescue untracked data files (see step 6), then auto-remove worktree + branch
+- No commits ahead of main AND no uncommitted changes → rescue untracked data files, then auto-remove
 - Has unmerged work → leave alone, pick a different name
 
 **3. Work normally.** All existing conventions (CLAUDE.md, CONTRIBUTING.md,
@@ -137,7 +137,18 @@ Max 3 rebase-retry attempts if main moves during merge.
 
 **6. Cleanup:**
 
+**IMPORTANT:** `git worktree remove` permanently deletes all untracked and
+gitignored files in the worktree (data dumps, session files, etc.). Before
+removing, copy any valuable untracked files to the main checkout. Also, never
+run `git worktree remove` while your shell CWD is inside the worktree — it
+will break all subsequent commands in the session.
+
 ```bash
+# First: rescue any untracked/gitignored data files from the worktree
+# (adjust globs for your project — e.g. *.jsonl, *.db, session files)
+cp .worktrees/<name>/<valuable-files> . 2>/dev/null
+
+# Then: remove from the main checkout directory (never from inside the worktree)
 cd /path/to/project
 git worktree remove --force .worktrees/<name>
 git push origin --delete <name>/feat/<topic> 2>/dev/null
